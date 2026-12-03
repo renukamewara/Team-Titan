@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Table & Team</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav><strong>Table & Team</strong><div><a href="#roster">Roster</a><a href="#floor">Sections</a><a href="#team">Staff</a><a href="#swaps">Swaps</a><button onclick="toggleTheme()">Theme</button></div></nav>
+<main>
+<header><small>RESTAURANT STAFF MANAGEMENT</small><h1>A better week starts here.</h1><p>Plan shifts, manage your team and keep every section covered.</p><a class="button" href="#assign">Assign a shift</a></header>
+<div class="stats"><article>Staff members<strong id="staffCount"></strong></article><article>Weekly shifts<strong id="shiftCount"></strong></article><article>Working hours<strong id="hourCount"></strong></article><article>Pending swaps<strong id="swapCount"></strong></article></div>
+<section id="roster"><h2>Weekly roster</h2><p>Morning: 7–11 AM · Lunch: 11 AM–4 PM · Dinner: 4–10 PM</p><button onclick="print()">Print roster</button><div class="scroll"><table id="calendar"></table></div></section>
+<section id="assign"><h2>Assign a shift</h2><form id="shiftForm"><label>Employee<select id="employee" required></select></label><label>Day<select id="day"></select></label><label>Shift<select id="shift"></select></label><label>Section<select id="area"></select></label><button>Save shift</button></form></section>
+<section id="floor"><h2>Dining sections</h2><label>Choose day<select id="floorDay" onchange="showSections()"></select></label><div class="cards" id="sections"></div></section>
+<section id="team"><h2>Meet the team</h2><form id="staffForm"><label>Name<input id="name" required maxlength="50"></label><label>Role<select id="role"></select></label><button>Add staff</button></form><div class="filters"><input id="search" placeholder="Search staff" oninput="showStaff()"><select id="filter" onchange="showStaff()"></select></div><div class="cards" id="staffCards"></div></section>
+<section id="swaps"><h2>Shift swap requests</h2><form id="swapForm"><label>Shift to cover<select id="swapShift" required></select></label><label>Covering employee<select id="cover" required></select></label><button>Request coverage</button></form><div id="requests" class="cards"></div></section>
+<footer>Table & Team · Weekly staff planner · Data saved on this browser</footer></main><div id="message" role="status"></div><script src="script.js"></script></body></html>
